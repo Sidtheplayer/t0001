@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import sid.base.events.QuickTimeEventHandle;
 import sid.base.network.ClientSideDelegations;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
@@ -29,7 +30,7 @@ public class RPCPackets {
     public static final String destroyLocalFX = "nuclear_karate";
     public static final String handleKunaiTp = "minato_type_shit";
     public static final String handleQuickTime = "quicktime_handling_broski";
-    public static final String sendQuickTimeRequest = "TimeTOLockIn";
+    public static final String sendQuickTimeRequest = "TimeTOLockIn", sendBypassedChatMessage = "bypassingchatmessagrrr";
 
 
     //CLIENT BOUND
@@ -84,8 +85,8 @@ public class RPCPackets {
 
 
     @RPCPacket(playCamAnim)
-    public static void setPlayCamAnim(ResourceLocation id, boolean Loop, boolean LockMouse, boolean useWorldSpace, Vec3 origin){
-        PacketDelegations.startCamAnimOnClient(id, Loop, LockMouse, useWorldSpace, origin);
+    public static void setPlayCamAnim(ResourceLocation id, boolean Loop, boolean LockMouse, boolean useWorldSpace, Vector3f origin){
+        PacketDelegations.startCamAnimOnClient(id, Loop, LockMouse, useWorldSpace, new Vec3(origin));
     }
 
     @RPCPacket(destroyLocalFX)
@@ -97,6 +98,11 @@ public class RPCPackets {
     @RPCPacket(handleKunaiTp)
     public static void HandleKunaiTP(RPCSender entity){
         ServerSidePacketDelegations.handleKunaiTeleport(entity);
+    }
+
+    @RPCPacket(sendBypassedChatMessage)
+    public static void HandleBypassingChatmessage(RPCSender sender, String words){
+        ServerSidePacketDelegations.handleBypassingChatMessageFromLocalPlayer(sender, words);
     }
 
     @RPCPacket(handleQuickTime)

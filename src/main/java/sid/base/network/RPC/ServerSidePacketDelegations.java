@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import sid.base.events.QuickTimeEventHandle;
 import sid.base.events.event_hook.MyEventHooks;
 import sid.base.events.event_hook.QuickTimeResultEvent;
+import sid.base.gameasset.ReusableEventsAndUtils;
 import sid.base.main.t0001;
 import sid.base.world.entity.JunKunaiEntity;
 import yesman.epicfight.gameasset.Animations;
@@ -24,6 +25,15 @@ public class ServerSidePacketDelegations {
             MyEventHooks.MISC.QTE_RESULT.postWithListener(event, patch.getEventListener());
 
         } else t0001.LOGGER.error("QTE-SERVER-POSTEVENT >> Patch is NULL!, Cancelling posting the event");
+
+    }
+
+    public static void handleBypassingChatMessageFromLocalPlayer(RPCSender sender, String words){
+        ServerPlayer player = sender.asPlayer();
+
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(player, LivingEntityPatch.class);
+
+        ReusableEventsAndUtils.BypassedChat(patch, words);
 
     }
 

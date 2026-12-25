@@ -1,5 +1,7 @@
 package sid.base.gameasset;
 
+import com.lowdragmc.lowdraglib2.networking.rpc.RPCPacket;
+import com.lowdragmc.lowdraglib2.networking.rpc.RPCPacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.player.LocalPlayer;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import sid.base.gameasset.animations.CustomSynchedAnimationVariablekeys;
+import sid.base.network.RPC.RpcPacketIds;
 import yesman.epicfight.api.animation.Joint;
 import yesman.epicfight.api.animation.Pose;
 import yesman.epicfight.api.animation.property.AnimationEvent;
@@ -54,9 +57,15 @@ public class ReusableEventsAndUtils {
     }
 
 
+    public static void sendBypassedChatMessage(EntityPatch<?> entityPatch, String words){
+        if(entityPatch.getLevel().isClientSide){
+            RPCPacketDistributor.rpcToServer(RpcPacketIds.SEND_BYPASS_CHAT_MESSAGE_LOCAL_CLIENT.id, words);
+        } else {
+            BypassedChat(entityPatch, words);
+        }
+    }
 
-
-    public static void sendBypassedChatMessage(EntityPatch<?> entityPatch, String words) {
+    public static void BypassedChat(EntityPatch<?> entityPatch, String words) {
         try {
             ServerLevel level = (ServerLevel) entityPatch.getLevel();
             if (level == null) return;
@@ -118,7 +127,7 @@ public class ReusableEventsAndUtils {
     public static final AnimationEvent.E1<Boolean> KillandCredit = ((e, s, p) -> {
 
         Optional<Integer> killerId = e.getAnimator().getVariables().get(CustomSynchedAnimationVariablekeys.KILLER_ENTITY.get(), s.get().getRealAnimation());
-        if (killerId.isEmpty()) {//
+        if (killerId.isEmpty() || !p.first()) {//
             return;
         }
         Entity attackerEntity = e.getLevel().getEntity(killerId.get());
@@ -135,17 +144,14 @@ public class ReusableEventsAndUtils {
 
         float damage = target.getMaxHealth() * 12.0F;
         MinecraftServer server = target.getServer();
-        if (server == null) {
-            return;
-        }
-        server.execute(() -> {
-            if (!target.isAlive()) {
-                return;
-            }
+        if (server == null) return;
 
+        server.execute(() -> {
+
+            if (!target.isAlive()) return;
 
             if (attacker instanceof ServerPlayer player) {
-                 player.displayClientMessage(Component.literal("End Event fired at Tick: " + server.getTickCount()),false);
+                player.displayClientMessage(Component.literal("End Event fired at Tick: " + server.getTickCount()),false);
                 EpicFightDamageSource source = EpicFightDamageSources.playerAttack(player);
                 // source.addRuntimeTag(ExtraSpecialDamageTypeTags.SPECIAL_EXECUTION_FINISHER);
                //source.addRuntimeTag(DamageTypeTags.BYPASSES_INVULNERABILITY);
@@ -163,7 +169,7 @@ public class ReusableEventsAndUtils {
 
         Optional<Integer> killerId = e.getAnimator().getVariables().get(CustomSynchedAnimationVariablekeys.KILLER_ENTITY.get(), s.get().getRealAnimation());
 
-        if (killerId.isEmpty()) {
+        if (killerId.isEmpty() || !p.first()) {
             return;
         }
 

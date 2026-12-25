@@ -28,29 +28,10 @@ public class ServerCommands {
                         )
         );
 
-        dispatcher.register(
-                Commands.literal("photon")
-                        .then(Commands.literal("fx")
-                                .requires(source -> source.hasPermission(2))
-                                .then(Commands.argument("location", new FxLocationArgument())
-                                        .then(EntityModelEffectCommand.createServerCommand())
-                                )
-                        )
-        );
+
 
         dispatcher.register(
                 PlayCamAnimCommand.createServerCommand()
-        );
-
-        dispatcher.register(
-                Commands.literal("photon")
-                        .then(
-                                Commands.literal("fx")
-                                .requires(source -> source.hasPermission(2))
-                                .then(Commands.argument("location", new FxLocationArgument())
-                                        .then(EntityEmitterShapeEffectCommand.createServerCommand())
-                                )
-                        )
         );
 
 

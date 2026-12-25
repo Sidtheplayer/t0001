@@ -56,7 +56,7 @@ public class ClientModBusEvent {
         event.registerEntityRenderer(t0001Entities.DARKNESS_ENTITY.get(), NDarknessEntityRenderer::new);
         event.registerEntityRenderer(t0001Entities.SHADOW_CLONE.get(), NShadowCloneRenderer::new);
         event.registerEntityRenderer(t0001Entities.JUN_KUNAI_PROJECTILE.get(), JunKunaiRenderer::new);
-    }// register amogus vanilla renderer
+    }   // register amogus vanilla renderer
 
     @SubscribeEvent
     public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event  ){
@@ -98,11 +98,11 @@ public class ClientModBusEvent {
     public static void reg_ui(RegisterGuiLayersEvent event){
         //if(EpicFightSharedConstants.IS_DEV_ENV)return;
 
-        var dragon_booster = Suppliers.memoize(()-> SunSwordZenith.createUI(Minecraft.getInstance().player));
-        var mui_cache = Suppliers.memoize(()-> JunAwaken.createUI(Minecraft.getInstance().player));
-
-        event.registerAboveAll(LDLib2.id("jun_hud"), (ModularHudLayer) mui_cache::get);
-        event.registerBelowAll(t0001.identifier("solar_hud"), (ModularHudLayer) dragon_booster::get);
+//        var dragon_booster = Suppliers.memoize(()-> SunSwordZenith.createUI(Minecraft.getInstance().player));
+//        var mui_cache = Suppliers.memoize(()-> JunAwaken.createUI(Minecraft.getInstance().player));
+//
+//        event.registerAboveAll(LDLib2.id("jun_hud"), (ModularHudLayer) mui_cache::get);
+//        event.registerBelowAll(t0001.identifier("solar_hud"), (ModularHudLayer) dragon_booster::get);
 
     }
 

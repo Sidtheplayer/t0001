@@ -7,6 +7,13 @@
   "skill.t0001.shadow_clone_skill.tooltip" : " Summon a shadow clone",
   "skill.t0001.minato_type_shit.tooltip" : "Throw a dagger and teleport like minato type shi type shi",
 
+  "photon.model_source.epicfight_model": "EpicFight Living Model",
+  "LivingEpicFightDynamicMesh.subtractEyeHeight" : "Subtract Entity Eye-height",
+  "photon.model_source.epicfight_model.subtract_eye_height.tips": "subtracts entity's eye-height from mesh's Y when generating",
+
+  "LivingEpicFightDynamicMesh.InfoThing" : "InfoThing(Does nothing)",
+  "photon.model_source.epicfight_model.info.tips" : "The EntityPatch that the skinned mesh is derived from is automatically binded to correct one, when the FX is spawned by any executor that extends EntityPatchEffect [Uses LocalPlayerPatch for Editor Preview]",
+
   "skill.epicfight.category.inner_transition" : "Inner Transition",
   "skill.epicfight.category.character_extra_skill" : "Character Extra Skill",
   "skill.epicfight.category.character_util_skill" : "Character Util Skill",

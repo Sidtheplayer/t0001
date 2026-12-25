@@ -7,8 +7,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import sid.base.client.photon.executor.EpicFightPatchEmitterMeshEffect;
-import sid.base.client.photon.executor.EpicFightPatchMeshEffect;
 import sid.base.client.photon.executor.JointTrackedEntityEffect;
 import sid.base.client.photon.fx.EFPatchExecutor;
 
@@ -23,7 +21,5 @@ public abstract class MixinParticleEngine {
     private void photon$injectSetLevel(ClientLevel level, CallbackInfo ci) {
         EFPatchExecutor.CACHE.clear();
         JointTrackedEntityEffect.CACHE.clear();
-        EpicFightPatchEmitterMeshEffect.CACHE.clear();
-        EpicFightPatchMeshEffect.CACHE.clear();
     }
 }

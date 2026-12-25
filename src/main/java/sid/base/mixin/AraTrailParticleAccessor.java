@@ -39,17 +39,6 @@ public interface AraTrailParticleAccessor {
     @Accessor("dieWhenAllTailsRemoved")
     boolean A_dieWhenAllTailsRemoved();
 
-    @Accessor("worldPosition")
-    Vector3f A_worldPosition();
-
-    @Accessor("worldForward")
-    Vector3f A_worldForward();
-
-    @Accessor("worldUp")
-    Vector3f A_worldUp();
-
-    @Accessor("worldRight")
-    Vector3f A_worldRight();
 
     @Accessor("colorMultiplier")
     Vector4f A_colorMultiplier();

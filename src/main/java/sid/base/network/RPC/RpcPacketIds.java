@@ -4,7 +4,7 @@ import sid.base.skill.transition_skills.AnomalousLightningTransitionSkill;
 import sid.base.utils.VideoRendererUtil;
 
 @SuppressWarnings("unused")
-public enum  RpcPacketIds {
+public enum RpcPacketIds {
 
   WHITE_LIGHTNING_VFX(AnomalousLightningTransitionSkill.LightningFXPacketID),
 
@@ -20,6 +20,8 @@ public enum  RpcPacketIds {
 
     /// SERVER BOUND PAYLOAD
     TRIGGER_KUNAI_TELEPORT(RPCPackets.handleKunaiTp),
+
+    SEND_BYPASS_CHAT_MESSAGE_LOCAL_CLIENT(RPCPackets.sendBypassedChatMessage),
 
     QUICK_TIME_HANDLE(RPCPackets.handleQuickTime),
 
