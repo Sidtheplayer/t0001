@@ -19,7 +19,7 @@ import org.joml.Vector3f;
 import org.watermedia.WaterMedia;
 import sid.base.client.camera.CameraAnimator;
 import sid.base.main.t0001;
-import sid.base.particle.t0001Particles;
+import sid.base.client.particle.t0001Particles;
 import sid.base.utils.ReusableAnimEvents;
 import sid.base.utils.VideoRendererUtil;
 import yesman.epicfight.registry.entries.EpicFightParticles;

@@ -32,7 +32,7 @@ import sid.base.world.t0001Sounds;
 import sid.base.main.Config;
 import sid.base.main.t0001;
 import sid.base.network.ParryEffectPacket;
-import sid.base.particle.t0001Particles;
+import sid.base.client.particle.t0001Particles;
 import sid.base.skill.awakening.JunAwaken;
 import sid.base.skill.t0001SkillDataKeys;
 import sid.base.skill.t0001SkillSlots;

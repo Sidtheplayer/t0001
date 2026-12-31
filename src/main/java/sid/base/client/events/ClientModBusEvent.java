@@ -25,7 +25,7 @@ import sid.base.client.renderer.NShadowCloneRenderer;
 import sid.base.world.entity.t0001Entities;
 import sid.base.main.t0001;
 import sid.base.network.KeyMapHandle;
-import sid.base.particle.t0001Particles;
+import sid.base.client.particle.t0001Particles;
 import sid.base.skill.awakening.JunAwaken;
 import sid.base.skill.awakening.SunSwordZenith;
 
@@ -38,7 +38,6 @@ public class ClientModBusEvent {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onParticleRegistry(final RegisterParticleProvidersEvent event) {
 
-        event.registerSpecial(t0001Particles.VFX_PROXY.get(), new EmitterProxy.Provider());
 
         event.registerSpriteSet(t0001Particles.BUZZ_HIT.get(), BluntImpactParticle.Provider::new);
 

@@ -5,7 +5,7 @@ import net.neoforged.fml.ModList;
 import reascer.wom.gameasset.colliders.WOMWeaponColliders;
 import sid.base.gameasset.animations.collider.CGSColliderPresets;
 import sid.base.main.t0001;
-import sid.base.particle.t0001Particles;
+import sid.base.client.particle.t0001Particles;
 import sid.base.world.capabilities.SuperKewlStyles;
 import sid.base.world.capabilities.t0001WeaponCategories;
 import sid.base.world.t0001Sounds;

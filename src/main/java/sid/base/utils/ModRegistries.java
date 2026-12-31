@@ -5,7 +5,7 @@ import sid.base.world.entity.t0001Entities;
 import sid.base.skill.t0001Skills;
 import sid.base.world.t0001Sounds;
 import sid.base.gameasset.animations.CustomSynchedAnimationVariablekeys;
-import sid.base.particle.t0001Particles;
+import sid.base.client.particle.t0001Particles;
 import sid.base.skill.t0001SkillDataKeys;
 import sid.base.world.capabilities.item.ExCapWeaponPresets;
 import sid.base.world.capabilities.item.ExCapConditionals;

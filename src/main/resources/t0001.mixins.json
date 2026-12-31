@@ -6,16 +6,15 @@
   "mixins": [
     "AraTrailParticleAccessor",
     "ControlEngineInvoker",
-    "FXEffectExecutorAccessor",
+
     "GuardMixin",
     "PlayerPatchMixin",
     "PlayerRendererMixin",
     "ServerGamePacketListenerMixin"
   ],
   "client": [
-    "CameraAccessor",
-    "EntityEffectExecutorMixin",
-    "MixinParticleEngine"
+    "CameraAccessor"
+
   ],
   "injectors": {
     "defaultRequire": 1
