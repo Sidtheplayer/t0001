@@ -222,4 +222,6 @@ public class LivingEpicFightDynamicMesh implements IDynamicMesh, IModelSource {
         copy.subtractEyeHeight = this.subtractEyeHeight;
         return copy;
     }
+
+
 }
